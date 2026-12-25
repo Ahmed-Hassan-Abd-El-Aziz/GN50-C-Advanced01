@@ -150,6 +150,17 @@ internal class Program
             Console.WriteLine(typed.Describe());
         }
         #endregion
+        #region Question 20
+        // Q20: Complete Exercise - Create a generic Cache<TKey, TValue> with Add, Get, Remove,
+        // Contains, and expiration support.
+        {
+            var cache = new Cache<string, int>();
+            cache.Add("answer", 42, TimeSpan.FromMilliseconds(200));
+            Console.WriteLine($"hit before expiry: {cache.TryGet("answer", out int cached)} value {cached}");
+            Thread.Sleep(250);
+            Console.WriteLine($"hit after expiry: {cache.TryGet("answer", out _)}");
+        }
+        #endregion
 
 
     }

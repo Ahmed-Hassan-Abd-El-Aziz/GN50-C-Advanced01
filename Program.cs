@@ -113,6 +113,13 @@ internal class Program
             Console.WriteLine($"SafeList index 0 = {safe.GetOrDefault(0)}, index 9 = {safe.GetOrDefault(9) ?? "(default)"}");
         }
         #endregion
+        #region Question 15
+        // Q15: What is covariance? Explain the 'out' keyword.
+        {
+            IEnumerable<object> objects = new List<string> { "a", "b" };
+            Console.WriteLine($"covariance with out: {string.Join(",", objects)}");
+        }
+        #endregion
 
 
     }

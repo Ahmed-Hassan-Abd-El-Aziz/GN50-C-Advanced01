@@ -9,5 +9,133 @@ internal class Program
 {
     static void Main(string[] args)
     {
+        #region Question 1
+        // Q1: What is a generic class? Why use generics?
+        {
+            Console.WriteLine("Generics give one type-safe implementation for every element type:");
+            Console.WriteLine("  no casting, no boxing, and the compiler checks the type for you.");
+        }
+        #endregion
+
+
     }
+
+    private static void Swap<T>(ref T left, ref T right) => (left, right) = (right, left);
+
+    private static T FindMax<T>(params T[] values) where T : IComparable<T>
+    {
+        T max = values[0];
+        foreach (T value in values)
+            if (value.CompareTo(max) > 0)
+                max = value;
+        return max;
+    }
+
+    private static T? GetDefault<T>() => default;
+}
+
+// ---- supporting types ----
+// Q2: generic class with Add and Get.
+public class Container<T>
+{
+    private readonly List<T> _items = new();
+    public void Add(T item) => _items.Add(item);
+    public T Get(int index) => _items[index];
+    public int Count => _items.Count;
+}
+
+// Q3: multiple type parameters.
+public class Pair<TKey, TValue>
+{
+    public Pair(TKey key, TValue value)
+    {
+        Key = key;
+        Value = value;
+    }
+
+    public TKey Key { get; }
+    public TValue Value { get; }
+
+    public override string ToString() => $"{Key} = {Value}";
+}
+
+// Q6: generic interface.
+public interface IRepository<T>
+{
+    void Add(T item);
+    T? FindById(int id);
+    IReadOnlyList<T> All { get; }
+}
+
+public class Product : IComparable<Product>
+{
+    public int Id { get; init; }
+    public string Name { get; init; } = string.Empty;
+    public override string ToString() => $"{Id}: {Name}";
+    public int CompareTo(Product? other) => other is null ? 1 : Id.CompareTo(other.Id);
+}
+
+public class ProductRepository : IRepository<Product>
+{
+    private readonly List<Product> _products = new();
+    public void Add(Product item) => _products.Add(item);
+    public Product? FindById(int id) => _products.FirstOrDefault(p => p.Id == id);
+    public IReadOnlyList<Product> All => _products;
+}
+
+// Q14: SafeList returns default instead of throwing.
+public class SafeList<T>
+{
+    private readonly List<T> _items = new();
+    public void Add(T item) => _items.Add(item);
+    public T? GetOrDefault(int index) => index >= 0 && index < _items.Count ? _items[index] : default;
+}
+
+// Q18: static members on a generic type are per closed type.
+public class Counter<T>
+{
+    public static int Created;
+    public Counter() => Created++;
+}
+
+// Q19: inheriting from a generic class.
+public class TypedContainer<T> : Container<T>
+{
+    public string Describe() => $"TypedContainer<{typeof(T).Name}> with {Count} item(s)";
+}
+
+// Q20: generic cache with expiration.
+public class Cache<TKey, TValue> where TKey : notnull
+{
+    private readonly Dictionary<TKey, (TValue Value, DateTime ExpiresAt)> _store = new();
+
+    public void Add(TKey key, TValue value, TimeSpan ttl) =>
+        _store[key] = (value, DateTime.UtcNow.Add(ttl));
+
+    public bool TryGet(TKey key, out TValue? value)
+    {
+        if (_store.TryGetValue(key, out var entry) && entry.ExpiresAt > DateTime.UtcNow)
+        {
+            value = entry.Value;
+            return true;
+        }
+        _store.Remove(key);
+        value = default;
+        return false;
+    }
+
+    public bool Contains(TKey key) => TryGet(key, out _);
+
+    public bool Remove(TKey key) => _store.Remove(key);
+}
+
+// Q7-Q12: the constraint kinds, each in its own small generic type.
+public class StructOnly<T> where T : struct { public T Value = default; }
+public class ClassOnly<T> where T : class { public T? Value; }
+public class NewableOnly<T> where T : new() { public T Create() => new(); }
+public class InterfaceOnly<T> where T : IComparable<T> { public bool Less(T a, T b) => a.CompareTo(b) < 0; }
+public class BaseClassOnly<T> where T : Product { public string NameOf(T item) => item.Name; }
+public class MultiConstraint<T> where T : Product, IComparable<T>, new()
+{
+    public string Describe(T item) => $"{item.Name} ({item.CompareTo(item)} to itself)";
 }

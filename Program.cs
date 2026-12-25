@@ -25,6 +25,13 @@ internal class Program
             Console.WriteLine($"Container<int>.Get(1) = {numbers.Get(1)}");
         }
         #endregion
+        #region Question 3
+        // Q3:What are multiple type parameters? Write Pair<TKey, TValue>.
+        {
+            var pair = new Pair<string, int>("pages", 464);
+            Console.WriteLine($"Pair<string,int> = {pair}");
+        }
+        #endregion
 
 
     }

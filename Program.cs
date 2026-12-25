@@ -105,6 +105,14 @@ internal class Program
             Console.WriteLine($"default: int -> {zeroInt}, string -> {(nullString is null ? "null" : nullString)}");
         }
         #endregion
+        #region Question 14
+        // Q14: Write a SafeList<T> that returns default when the index is invalid.
+        {
+            var safe = new SafeList<string>();
+            safe.Add("Clean Code");
+            Console.WriteLine($"SafeList index 0 = {safe.GetOrDefault(0)}, index 9 = {safe.GetOrDefault(9) ?? "(default)"}");
+        }
+        #endregion
 
 
     }

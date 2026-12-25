@@ -97,6 +97,14 @@ internal class Program
             Console.WriteLine($"multiple constraints: {multi.Describe(new Product { Id = 4, Name = "Monitor" })}");
         }
         #endregion
+        #region Question 13
+        // Q13: What does the 'default' keyword do in generics?
+        {
+            int zeroInt = GetDefault<int>();
+            string? nullString = GetDefault<string>();
+            Console.WriteLine($"default: int -> {zeroInt}, string -> {(nullString is null ? "null" : nullString)}");
+        }
+        #endregion
 
 
     }

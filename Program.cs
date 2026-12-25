@@ -83,6 +83,13 @@ internal class Program
             Console.WriteLine($"interface constraint: {comparable.Less(2, 5)}");
         }
         #endregion
+        #region Question 11
+        // Q11: What is the base class constraint? Write an example.
+        {
+            var baseClass = new BaseClassOnly<Product>();
+            Console.WriteLine($"base class constraint: {baseClass.NameOf(new Product { Id = 3, Name = "Cable" })}");
+        }
+        #endregion
 
 
     }

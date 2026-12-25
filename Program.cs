@@ -76,6 +76,13 @@ internal class Program
             Console.WriteLine($"new() constraint creates: {newable.Create().Name.Length} chars");
         }
         #endregion
+        #region Question 10
+        // Q10: What is the interface constraint? Write an example.
+        {
+            var comparable = new InterfaceOnly<int>();
+            Console.WriteLine($"interface constraint: {comparable.Less(2, 5)}");
+        }
+        #endregion
 
 
     }

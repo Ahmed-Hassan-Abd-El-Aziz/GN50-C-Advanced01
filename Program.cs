@@ -133,6 +133,15 @@ internal class Program
             Console.WriteLine("covariance keeps the assignment direction, contravariance reverses it");
         }
         #endregion
+        #region Question 18
+        // Q18: How do static members work in generic types?
+        {
+            _ = new Counter<int>();
+            _ = new Counter<int>();
+            _ = new Counter<string>();
+            Console.WriteLine($"Counter<int>.Created = {Counter<int>.Created}, Counter<string>.Created = {Counter<string>.Created}");
+        }
+        #endregion
 
 
     }

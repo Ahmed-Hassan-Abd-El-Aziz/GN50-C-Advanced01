@@ -55,6 +55,13 @@ internal class Program
             Console.WriteLine($"FindById(2) = {repository.FindById(2)}");
         }
         #endregion
+        #region Question 7
+        // Q7: What is the 'struct' constraint? Write an example.
+        {
+            var structOnly = new StructOnly<int>();
+            Console.WriteLine($"struct constraint: {structOnly.Value}");
+        }
+        #endregion
 
 
     }

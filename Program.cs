@@ -120,6 +120,13 @@ internal class Program
             Console.WriteLine($"covariance with out: {string.Join(",", objects)}");
         }
         #endregion
+        #region Question 16
+        // Q16: What is contravariance? Explain the 'in' keyword.
+        {
+            Func<object, string> toString = o => o.ToString() ?? string.Empty;
+            Console.WriteLine($"contravariance with in: {toString("x")}");
+        }
+        #endregion
 
 
     }

@@ -46,6 +46,15 @@ internal class Program
             Console.WriteLine($"FindMax(4, 9, 2) = {FindMax(4, 9, 2)}");
         }
         #endregion
+        #region Question 6
+        // Q6: What is a generic interface? Write IRepository<T>.
+        {
+            IRepository<Product> repository = new ProductRepository();
+            repository.Add(new Product { Id = 1, Name = "Keyboard" });
+            repository.Add(new Product { Id = 2, Name = "Mouse" });
+            Console.WriteLine($"FindById(2) = {repository.FindById(2)}");
+        }
+        #endregion
 
 
     }

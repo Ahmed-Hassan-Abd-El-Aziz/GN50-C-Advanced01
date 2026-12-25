@@ -40,6 +40,12 @@ internal class Program
             Console.WriteLine($"after Swap: a = {a}, b = {b}");
         }
         #endregion
+        #region Question 5
+        // Q5: Write a generic method FindMax<T> that finds maximum value
+        {
+            Console.WriteLine($"FindMax(4, 9, 2) = {FindMax(4, 9, 2)}");
+        }
+        #endregion
 
 
     }

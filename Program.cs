@@ -62,6 +62,13 @@ internal class Program
             Console.WriteLine($"struct constraint: {structOnly.Value}");
         }
         #endregion
+        #region Question 8
+        // Q8: What is the 'class' constraint? Write an example.
+        {
+            var classOnly = new ClassOnly<Product>();
+            Console.WriteLine($"class constraint accepts a reference type: {classOnly.Value is null}");
+        }
+        #endregion
 
 
     }

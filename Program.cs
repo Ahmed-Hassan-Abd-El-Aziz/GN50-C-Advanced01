@@ -127,6 +127,12 @@ internal class Program
             Console.WriteLine($"contravariance with in: {toString("x")}");
         }
         #endregion
+        #region Question 17
+        // Q17: What is the difference between covariance and contravariance?
+        {
+            Console.WriteLine("covariance keeps the assignment direction, contravariance reverses it");
+        }
+        #endregion
 
 
     }

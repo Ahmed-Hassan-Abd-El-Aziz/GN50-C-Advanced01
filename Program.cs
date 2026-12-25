@@ -69,6 +69,13 @@ internal class Program
             Console.WriteLine($"class constraint accepts a reference type: {classOnly.Value is null}");
         }
         #endregion
+        #region Question 9
+        // Q9: What is the 'new()' constraint? Write an example.
+        {
+            var newable = new NewableOnly<Product>();
+            Console.WriteLine($"new() constraint creates: {newable.Create().Name.Length} chars");
+        }
+        #endregion
 
 
     }

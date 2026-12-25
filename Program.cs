@@ -142,6 +142,14 @@ internal class Program
             Console.WriteLine($"Counter<int>.Created = {Counter<int>.Created}, Counter<string>.Created = {Counter<string>.Created}");
         }
         #endregion
+        #region Question 19
+        // Q19: How can you inherit from a generic class?
+        {
+            var typed = new TypedContainer<double>();
+            typed.Add(1.5);
+            Console.WriteLine(typed.Describe());
+        }
+        #endregion
 
 
     }

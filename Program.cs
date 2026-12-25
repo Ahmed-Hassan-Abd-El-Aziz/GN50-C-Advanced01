@@ -32,6 +32,14 @@ internal class Program
             Console.WriteLine($"Pair<string,int> = {pair}");
         }
         #endregion
+        #region Question 4
+        // Q4: What is a generic method? Write Swap<T> method.
+        {
+            int a = 3, b = 7;
+            Swap(ref a, ref b);
+            Console.WriteLine($"after Swap: a = {a}, b = {b}");
+        }
+        #endregion
 
 
     }

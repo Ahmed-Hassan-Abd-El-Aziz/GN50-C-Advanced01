@@ -16,6 +16,15 @@ internal class Program
             Console.WriteLine("  no casting, no boxing, and the compiler checks the type for you.");
         }
         #endregion
+        #region Question 2
+        // Q2: Write a generic class Container<T> with Add and Get methods.
+        {
+            var numbers = new Container<int>();
+            numbers.Add(10);
+            numbers.Add(20);
+            Console.WriteLine($"Container<int>.Get(1) = {numbers.Get(1)}");
+        }
+        #endregion
 
 
     }

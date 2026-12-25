@@ -90,6 +90,13 @@ internal class Program
             Console.WriteLine($"base class constraint: {baseClass.NameOf(new Product { Id = 3, Name = "Cable" })}");
         }
         #endregion
+        #region Question 12
+        // Q12: How do you apply multiple constraints? Write an example.
+        {
+            var multi = new MultiConstraint<Product>();
+            Console.WriteLine($"multiple constraints: {multi.Describe(new Product { Id = 4, Name = "Monitor" })}");
+        }
+        #endregion
 
 
     }
